@@ -1,0 +1,8 @@
+# House style: 100 columns (style/rust.md).
+# The unstable options need nightly rustfmt, pinned by date:
+# nightly-2026-12-04 — the same literal the Makefile and the CI
+# workflow install. Bump all three together, deliberately, and run make fmt.
+max_width = 100
+unstable_features = true
+imports_granularity = "Module"
+group_imports = "StdExternalCrate"
