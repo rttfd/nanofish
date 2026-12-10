@@ -9,14 +9,14 @@
 //! can sit next to a [`ResponseWriter`] that owns the stream. [`RequestBody`]
 //! pairs it with a stream for handlers that only read.
 
-use core::{fmt, ops::Range};
+use core::fmt;
+use core::ops::Range;
+
 use embedded_io_async::{Error as _, ErrorKind, Read, Write};
-use nanofish::{
-    codec::{ChunkDecoder, Framing},
-    error::Error,
-    server::stream::ResponseWriter,
-    status_code::StatusCode,
-};
+use nanofish::codec::{ChunkDecoder, Framing};
+use nanofish::error::Error;
+use nanofish::server::stream::ResponseWriter;
+use nanofish::status_code::StatusCode;
 
 /// The interim response that tells a client to go ahead and send its body.
 const CONTINUE: &[u8] = b"HTTP/1.1 100 Continue\r\n\r\n";

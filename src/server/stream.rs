@@ -2,20 +2,21 @@
 //! building the whole response in memory.
 
 use core::fmt::Write as _;
+
 use embedded_io_async::{Read, Write};
 use heapless::{String, Vec};
-use nanofish::{
-    codec,
-    error::Error,
-    header::{HttpHeader, headers},
-    method::HttpMethod,
-    protocol::MAX_HEADERS,
-    request::HttpRequest,
-    server::body::{BodyReader, DRAIN_BYTES_MAX, reply_status},
-    server::io::{DEFAULT_REQUEST_SIZE, DEFAULT_RESPONSE_SIZE, Received, receive_request},
-    server::response::ServerResponse,
-    status_code::StatusCode,
+use nanofish::codec;
+use nanofish::error::Error;
+use nanofish::header::{HttpHeader, headers};
+use nanofish::method::HttpMethod;
+use nanofish::protocol::MAX_HEADERS;
+use nanofish::request::HttpRequest;
+use nanofish::server::body::{BodyReader, DRAIN_BYTES_MAX, reply_status};
+use nanofish::server::io::{
+    DEFAULT_REQUEST_SIZE, DEFAULT_RESPONSE_SIZE, Received, receive_request,
 };
+use nanofish::server::response::ServerResponse;
+use nanofish::status_code::StatusCode;
 
 /// How the length of a streamed response body is announced.
 #[derive(Debug, Clone, Copy, PartialEq, Eq)]
@@ -366,6 +367,7 @@ where
 #[cfg(test)]
 mod tests {
     use core::convert::Infallible;
+
     use embedded_io_async::ErrorType;
     use nanofish::codec;
     use nanofish::server::stream::*;
@@ -766,7 +768,8 @@ mod tests {
 
     #[test]
     fn test_bodyless_statuses_get_no_framing_headers() {
-        use nanofish::{request::HttpRequest, status_code::StatusCode};
+        use nanofish::request::HttpRequest;
+        use nanofish::status_code::StatusCode;
 
         let request = HttpRequest::try_from(GET).unwrap();
         for (status, length) in [

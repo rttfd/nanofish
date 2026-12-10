@@ -1,17 +1,16 @@
 //! Redirect handling shared by the clients that can open new connections.
 
 use core::fmt::Write as _;
+
 use heapless::{String, Vec};
-use nanofish::{
-    client::io::{HttpEndpoint, parse_endpoint},
-    codec,
-    error::Error,
-    header::{HttpHeader, headers},
-    method::HttpMethod,
-    protocol::{self, CRLF_STR, MAX_HEADERS},
-    response::HttpResponse,
-    status_code::StatusCode,
-};
+use nanofish::client::io::{HttpEndpoint, parse_endpoint};
+use nanofish::codec;
+use nanofish::error::Error;
+use nanofish::header::{HttpHeader, headers};
+use nanofish::method::HttpMethod;
+use nanofish::protocol::{self, CRLF_STR, MAX_HEADERS};
+use nanofish::response::HttpResponse;
+use nanofish::status_code::StatusCode;
 
 /// Longest redirect target that is followed.
 pub const REDIRECT_URL_SIZE: usize = 512;

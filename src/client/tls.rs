@@ -6,7 +6,9 @@ use nanofish::client::builder::RequestBuilder;
 use nanofish::client::io::{HttpClient, HttpClientRequest};
 use nanofish::client::stream::{BodySink, StreamedResponse};
 use nanofish::client::{DEFAULT_REQUEST_SIZE, SMALL_REQUEST_SIZE};
-use nanofish::{error::Error, options::HttpClientOptions, response::HttpResponse};
+use nanofish::error::Error;
+use nanofish::options::HttpClientOptions;
+use nanofish::response::HttpResponse;
 
 const DEFAULT_TLS_BUFFER_SIZE: usize = 4096;
 const SMALL_TLS_BUFFER_SIZE: usize = 1024;

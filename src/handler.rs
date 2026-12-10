@@ -1,12 +1,10 @@
 use embedded_io_async::{Read, Write};
 use heapless::Vec;
-use nanofish::{
-    error::Error,
-    header::{HttpHeader, mime_types},
-    request::HttpRequest,
-    server::{RequestBody, ServerResponse},
-    status_code::StatusCode,
-};
+use nanofish::error::Error;
+use nanofish::header::{HttpHeader, mime_types};
+use nanofish::request::HttpRequest;
+use nanofish::server::{RequestBody, ServerResponse};
+use nanofish::status_code::StatusCode;
 
 /// Trait for handling HTTP requests
 ///
@@ -79,6 +77,7 @@ impl HttpHandler for SimpleHandler {
 #[cfg(test)]
 mod tests {
     use core::convert::Infallible;
+
     use embedded_io_async::ErrorType;
     use heapless::Vec;
     use nanofish::handler::*;

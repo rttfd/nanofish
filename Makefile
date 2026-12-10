@@ -9,6 +9,10 @@
 # The Rust version is automatically extracted from Cargo.toml to ensure
 # alignment with the project's rust-version requirement.
 #
+# rustfmt.toml uses unstable options and needs nightly, pinned by date here, in
+# rustfmt.toml and in the CI workflow. Bump all three together.
+RUSTFMT_TOOLCHAIN := nightly-2026-12-04
+#
 # Usage:
 #   make help          - Show all available targets
 #   make ci            - Run all CI checks (fmt-check, check, lint, test-all, doc-check)
@@ -38,12 +42,12 @@ install-rust: ## Install Rust toolchain with required components
 	rustup component add rustfmt clippy --toolchain $(RUST_VERSION)
 
 .PHONY: fmt
-fmt: ## Format all code
-	cargo +$(RUST_VERSION) fmt --all
+fmt: ## Format all code (pinned nightly)
+	cargo +$(RUSTFMT_TOOLCHAIN) fmt --all
 
 .PHONY: fmt-check
 fmt-check: ## Check code formatting
-	cargo +$(RUST_VERSION) fmt --all --check
+	cargo +$(RUSTFMT_TOOLCHAIN) fmt --all --check
 
 .PHONY: check
 check: ## Type-check all targets on all feature combinations

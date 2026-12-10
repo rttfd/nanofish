@@ -4,7 +4,9 @@
 //! `smoltcp` TCP socket. The application still owns the `smoltcp` interface,
 //! device polling, socket creation, connection/listen setup, and timeouts.
 
-use core::{fmt, future::poll_fn, task::Poll};
+use core::fmt;
+use core::future::poll_fn;
+use core::task::Poll;
 
 use embedded_io_async::{Error, ErrorKind, ErrorType, Read, Write};
 use smoltcp::socket::tcp::{RecvError, SendError, Socket};

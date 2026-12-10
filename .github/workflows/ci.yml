@@ -16,7 +16,11 @@ jobs:
         uses: actions-rust-lang/setup-rust-toolchain@v1
         with:
           toolchain: 1.91
-          components: rustfmt
+      # The build stays on the MSRV above; only the formatter needs nightly,
+      # pinned by date — the same literal rustfmt.toml's header and the
+      # Makefile's RUSTFMT_TOOLCHAIN carry. Bump all three together, deliberately.
+      - name: Install the pinned nightly rustfmt
+        run: rustup toolchain install nightly-2026-12-04 --profile minimal --component rustfmt
       - name: Format check
         run: make fmt-check
 

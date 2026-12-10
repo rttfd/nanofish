@@ -1,9 +1,8 @@
 use core::future::Future;
-use embassy_net::{
-    Stack,
-    dns::{self, DnsSocket},
-    tcp::TcpSocket,
-};
+
+use embassy_net::Stack;
+use embassy_net::dns::{self, DnsSocket};
+use embassy_net::tcp::TcpSocket;
 use embassy_time::{Timer, with_timeout};
 use heapless::String;
 use nanofish::client::BodySource;
@@ -13,14 +12,12 @@ use nanofish::client::io::{
 };
 use nanofish::client::redirect::follow;
 use nanofish::client::stream::{BodySink, StreamedResponse};
-use nanofish::{
-    codec,
-    error::Error,
-    header::HttpHeader,
-    method::HttpMethod,
-    options::{HttpClientOptions, TimeoutDuration},
-    response::HttpResponse,
-};
+use nanofish::codec;
+use nanofish::error::Error;
+use nanofish::header::HttpHeader;
+use nanofish::method::HttpMethod;
+use nanofish::options::{HttpClientOptions, TimeoutDuration};
+use nanofish::response::HttpResponse;
 
 // HTTPS support is one of two files, so this one compiles the same either way.
 #[cfg(not(feature = "tls"))]

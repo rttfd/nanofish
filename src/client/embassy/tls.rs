@@ -12,7 +12,10 @@ use nanofish::client::io::{
 };
 use nanofish::client::stream::{BodySink, StreamedResponse};
 use nanofish::client::tls::HttpTlsClient;
-use nanofish::{error::Error, header::HttpHeader, method::HttpMethod, response::HttpResponse};
+use nanofish::error::Error;
+use nanofish::header::HttpHeader;
+use nanofish::method::HttpMethod;
+use nanofish::response::HttpResponse;
 use rand_core::{CryptoRng, RngCore};
 
 impl<

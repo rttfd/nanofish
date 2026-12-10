@@ -1,13 +1,9 @@
 use heapless::Vec;
-use nanofish::{
-    error::Error,
-    header::{
-        HttpHeader,
-        headers::{CONTENT_LENGTH, CONTENT_TYPE, IF_NONE_MATCH},
-    },
-    method::HttpMethod,
-    protocol::{self, CRLF_STR, DOUBLE_CRLF_LEN, MAX_HEADERS},
-};
+use nanofish::error::Error;
+use nanofish::header::HttpHeader;
+use nanofish::header::headers::{CONTENT_LENGTH, CONTENT_TYPE, IF_NONE_MATCH};
+use nanofish::method::HttpMethod;
+use nanofish::protocol::{self, CRLF_STR, DOUBLE_CRLF_LEN, MAX_HEADERS};
 
 /// A single raw query parameter pair.
 ///

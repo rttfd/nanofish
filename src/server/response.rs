@@ -2,17 +2,15 @@
 //! [`ServerResponseBuilder`] and serialized here.
 
 use heapless::Vec;
-use nanofish::{
-    HttpHeader, StatusCode,
-    error::Error,
-    header::headers::{CONTENT_LENGTH, SET_COOKIE, TRANSFER_ENCODING},
-    header::mime_types,
-    method::HttpMethod,
-    protocol::{
-        CRLF, HEADER_SEPARATOR, HTTP_VERSION_PREFIX, MAX_HEADERS, is_valid_header_name,
-        is_valid_header_value,
-    },
+use nanofish::error::Error;
+use nanofish::header::headers::{CONTENT_LENGTH, SET_COOKIE, TRANSFER_ENCODING};
+use nanofish::header::mime_types;
+use nanofish::method::HttpMethod;
+use nanofish::protocol::{
+    CRLF, HEADER_SEPARATOR, HTTP_VERSION_PREFIX, MAX_HEADERS, is_valid_header_name,
+    is_valid_header_value,
 };
+use nanofish::{HttpHeader, StatusCode};
 
 /// A response for the server to send: status code, headers and body.
 ///
