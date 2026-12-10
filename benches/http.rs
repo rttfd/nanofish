@@ -7,6 +7,8 @@
 )]
 
 use core::convert::Infallible;
+use std::hint::black_box;
+
 use criterion::{BenchmarkId, Criterion, criterion_group, criterion_main};
 use embedded_io_async::{ErrorType, Read, Write};
 use futures_lite::future::block_on;
@@ -16,7 +18,6 @@ use nanofish::{
     Error, HttpClient, HttpClientRequest, HttpHandler, HttpMethod, HttpRequest, RequestBody,
     ServerResponse, SimpleHandler, StatusCode, handle_http_connection_with_sizes,
 };
-use std::hint::black_box;
 
 /// Serves `input` at most `max` bytes per read and discards what is written.
 struct Replay<'a> {

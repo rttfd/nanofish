@@ -10,15 +10,13 @@
 
 use embedded_io_async::Write;
 use heapless::{String, Vec};
-use nanofish::{
-    error::Error,
-    header::{HttpHeader, headers, mime_types},
-    method::HttpMethod,
-    protocol::MAX_HEADERS,
-    request::{HttpRequest, etag_matches, percent_decode_path},
-    server::stream::{BodyLength, ResponseWriter},
-    status_code::StatusCode,
-};
+use nanofish::error::Error;
+use nanofish::header::{HttpHeader, headers, mime_types};
+use nanofish::method::HttpMethod;
+use nanofish::protocol::MAX_HEADERS;
+use nanofish::request::{HttpRequest, etag_matches, percent_decode_path};
+use nanofish::server::stream::{BodyLength, ResponseWriter};
+use nanofish::status_code::StatusCode;
 
 /// Paths longer than this fall through as unknown; they cannot map to an
 /// `index.html` anyway.
@@ -435,6 +433,7 @@ where
 #[cfg(test)]
 mod tests {
     use core::convert::Infallible;
+
     use embedded_io_async::ErrorType;
     use heapless::Vec;
     use nanofish::error::Error;

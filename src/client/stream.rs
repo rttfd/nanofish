@@ -1,7 +1,9 @@
 //! Streaming response bodies: hand a body to a sink piece by piece instead of
 //! holding all of it in the response buffer.
 
-use nanofish::{error::Error, response::HttpResponse, status_code::StatusCode};
+use nanofish::error::Error;
+use nanofish::response::HttpResponse;
+use nanofish::status_code::StatusCode;
 
 /// Receives a response as it is read by
 /// [`HttpClient::request_streaming`](nanofish::HttpClient::request_streaming).

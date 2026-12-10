@@ -1,20 +1,16 @@
 //! Shared HTTP client codec helpers.
 
 use heapless::{String, Vec};
-use nanofish::{
-    error::Error,
-    header::{
-        HttpHeader,
-        headers::{CONNECTION, CONTENT_LENGTH, CONTENT_TYPE, HOST},
-    },
-    method::HttpMethod,
-    protocol::{
-        self, CHUNKED, CONNECTION_CLOSE_END, CRLF_LEN, CRLF_STR, DOUBLE_CRLF_LEN, HEADER_SEPARATOR,
-        HTTP_VERSION_LINE_SUFFIX, MAX_HEADERS, TRANSFER_ENCODING,
-    },
-    response::{HttpResponse, ResponseBody},
-    status_code::StatusCode,
+use nanofish::error::Error;
+use nanofish::header::HttpHeader;
+use nanofish::header::headers::{CONNECTION, CONTENT_LENGTH, CONTENT_TYPE, HOST};
+use nanofish::method::HttpMethod;
+use nanofish::protocol::{
+    self, CHUNKED, CONNECTION_CLOSE_END, CRLF_LEN, CRLF_STR, DOUBLE_CRLF_LEN, HEADER_SEPARATOR,
+    HTTP_VERSION_LINE_SUFFIX, MAX_HEADERS, TRANSFER_ENCODING,
 };
+use nanofish::response::{HttpResponse, ResponseBody};
+use nanofish::status_code::StatusCode;
 
 macro_rules! try_push {
     ($expr:expr) => {

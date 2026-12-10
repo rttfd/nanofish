@@ -42,11 +42,11 @@ pub use client::{
     DefaultEmbassyHttpClient, EmbassyHttpClient, EmbassyHttpSession, SmallEmbassyHttpClient,
 };
 pub use client::{
-    DefaultHttpClient, Exchange, HttpClient, HttpClientRequest, RequestBuilder, SmallHttpClient,
+    DefaultHttpClient, Exchange, HttpClient, HttpClientRequest, HttpEndpoint, RequestBuilder,
+    SmallHttpClient, parse_endpoint,
 };
 #[cfg(feature = "tls")]
 pub use client::{DefaultHttpTlsClient, HttpTlsClient, SmallHttpTlsClient, TlsVerification};
-pub use client::{HttpEndpoint, parse_endpoint};
 pub use error::Error;
 pub use handler::{HttpHandler, SimpleHandler};
 pub use header::{HttpHeader, headers, mime_types};

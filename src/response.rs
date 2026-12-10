@@ -1,9 +1,7 @@
 use heapless::Vec;
-use nanofish::{
-    HttpHeader, StatusCode,
-    header::headers::{CONTENT_LENGTH, CONTENT_TYPE},
-    protocol::MAX_HEADERS,
-};
+use nanofish::header::headers::{CONTENT_LENGTH, CONTENT_TYPE};
+use nanofish::protocol::MAX_HEADERS;
+use nanofish::{HttpHeader, StatusCode};
 
 /// HTTP Response body that can handle both text and binary data using zero-copy references
 #[derive(Debug, Clone, PartialEq, Eq, Copy)]

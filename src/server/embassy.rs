@@ -1,22 +1,19 @@
-use embassy_net::{
-    Stack,
-    tcp::{State, TcpSocket},
-};
+use embassy_net::Stack;
+use embassy_net::tcp::{State, TcpSocket};
 use embassy_time::{Duration, Timer, with_timeout};
 use embedded_io_async::{Read, Write};
-use nanofish::{
-    error::Error,
-    handler::HttpHandler,
-    header::{headers::CONNECTION, mime_types},
-    options::TimeoutDuration,
-    request::HttpRequest,
-    server::response::{ServerResponse, ServerResponseBuilder},
-    server::{
-        RequestBody, StreamingHandler, handle_http_connection_with_sizes,
-        handle_http_stream_connection_with_sizes, serve_http_connection_with_sizes,
-    },
-    status_code::StatusCode,
+use nanofish::error::Error;
+use nanofish::handler::HttpHandler;
+use nanofish::header::headers::CONNECTION;
+use nanofish::header::mime_types;
+use nanofish::options::TimeoutDuration;
+use nanofish::request::HttpRequest;
+use nanofish::server::response::{ServerResponse, ServerResponseBuilder};
+use nanofish::server::{
+    RequestBody, StreamingHandler, handle_http_connection_with_sizes,
+    handle_http_stream_connection_with_sizes, serve_http_connection_with_sizes,
 };
+use nanofish::status_code::StatusCode;
 
 const SERVER_BUFFER_SIZE: usize = 4096;
 const MAX_REQUEST_SIZE: usize = 4096;

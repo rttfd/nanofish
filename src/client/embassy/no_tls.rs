@@ -4,7 +4,10 @@ use nanofish::client::BodySource;
 use nanofish::client::embassy::EmbassyHttpClient;
 use nanofish::client::io::{HttpClient as BaseHttpClient, HttpClientRequest, HttpEndpoint};
 use nanofish::client::stream::{BodySink, StreamedResponse};
-use nanofish::{error::Error, header::HttpHeader, method::HttpMethod, response::HttpResponse};
+use nanofish::error::Error;
+use nanofish::header::HttpHeader;
+use nanofish::method::HttpMethod;
+use nanofish::response::HttpResponse;
 
 const NO_TLS: Error = Error::UnsupportedScheme("https (TLS support not enabled)");
 

@@ -1,23 +1,18 @@
 use core::fmt::Write as _;
 use core::future::Future;
+
 use embedded_io_async::{Read, Write};
 use heapless::String;
-use nanofish::{
-    client::{
-        BodySource,
-        builder::RequestBuilder,
-        stream::{BodySink, StreamedResponse},
-    },
-    codec::{self, BodyFraming, ChunkDecoder},
-    error::Error,
-    header::HttpHeader,
-    method::HttpMethod,
-    options::HttpClientOptions,
-    protocol::{self, DEFAULT_HTTP_PORT, DEFAULT_HTTPS_PORT, DOUBLE_CRLF_LEN},
-    response::HttpResponse,
-};
-
-use nanofish::client::{DEFAULT_REQUEST_SIZE, SMALL_REQUEST_SIZE};
+use nanofish::client::builder::RequestBuilder;
+use nanofish::client::stream::{BodySink, StreamedResponse};
+use nanofish::client::{BodySource, DEFAULT_REQUEST_SIZE, SMALL_REQUEST_SIZE};
+use nanofish::codec::{self, BodyFraming, ChunkDecoder};
+use nanofish::error::Error;
+use nanofish::header::HttpHeader;
+use nanofish::method::HttpMethod;
+use nanofish::options::HttpClientOptions;
+use nanofish::protocol::{self, DEFAULT_HTTP_PORT, DEFAULT_HTTPS_PORT, DOUBLE_CRLF_LEN};
+use nanofish::response::HttpResponse;
 
 /// Parsed HTTP endpoint metadata.
 pub struct HttpEndpoint<'a> {
@@ -1142,6 +1137,7 @@ where
 #[cfg(test)]
 mod tests {
     use core::convert::Infallible;
+
     use embedded_io_async::ErrorType;
     use heapless::Vec;
     use nanofish::client::io::*;

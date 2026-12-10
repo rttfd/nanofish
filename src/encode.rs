@@ -5,6 +5,7 @@
 //! [`Error::BufferOverflow`] when the result does not fit.
 
 use core::fmt::Write as _;
+
 use heapless::String;
 use nanofish::error::Error;
 

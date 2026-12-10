@@ -1,10 +1,8 @@
 use heapless::Vec;
-use nanofish::{
-    error::Error,
-    header::{HttpHeader, mime_types},
-    method::HttpMethod,
-    protocol::MAX_HEADERS,
-};
+use nanofish::error::Error;
+use nanofish::header::{HttpHeader, mime_types};
+use nanofish::method::HttpMethod;
+use nanofish::protocol::MAX_HEADERS;
 
 /// Collects the method, headers and body of a request with a fluent API.
 ///
