@@ -164,7 +164,7 @@ publish-dry-run: ## Dry run of publishing to crates.io
 	cargo +$(RUST_VERSION) publish --dry-run
 
 .PHONY: publish
-publish: ## Publish to crates.io (requires CARGO_REGISTRY_TOKEN)
+publish: ## Publish to crates.io (needs a crates.io token; CI's comes from Trusted Publishing)
 	cargo +$(RUST_VERSION) publish
 
 .PHONY: release

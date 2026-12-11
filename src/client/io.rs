@@ -1134,6 +1134,10 @@ where
     Err(Error::BufferOverflow)
 }
 
+#[expect(
+    clippy::unused_async_trait_impl,
+    reason = "every mock here implements an async trait (embedded-io-async or this crate's own); the trait decides the signature, so the impl cannot drop `async`, and a `future::ready` mock buys nothing a test measures"
+)]
 #[cfg(test)]
 mod tests {
     use core::convert::Infallible;
@@ -1589,7 +1593,7 @@ mod tests {
         }
 
         async fn chunk(&mut self, data: &[u8]) -> Result<(), Error> {
-            assert!(!data.is_empty());
+            assert_ne!(data, []);
             if self
                 .fail_after
                 .is_some_and(|limit| self.body.len() >= limit)
@@ -1767,7 +1771,7 @@ mod tests {
 
         assert_eq!(streamed.body_len, 0);
         assert_eq!(sink.content_length, Some(5000));
-        assert!(sink.chunk_sizes.is_empty());
+        assert_eq!(sink.chunk_sizes, [] as [usize; 0]);
     }
 
     #[test]
@@ -1787,7 +1791,7 @@ mod tests {
         .unwrap();
 
         assert_eq!(streamed.status_code, StatusCode::NoContent);
-        assert!(sink.chunk_sizes.is_empty());
+        assert_eq!(sink.chunk_sizes, [] as [usize; 0]);
     }
 
     #[test]
@@ -1812,7 +1816,7 @@ mod tests {
             result,
             Err(Error::InvalidResponse("rejected by sink"))
         ));
-        assert!(sink.chunk_sizes.is_empty());
+        assert_eq!(sink.chunk_sizes, [] as [usize; 0]);
     }
 
     #[test]

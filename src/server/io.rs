@@ -558,6 +558,10 @@ where
     }
 }
 
+#[expect(
+    clippy::unused_async_trait_impl,
+    reason = "every mock here implements an async trait (embedded-io-async or this crate's own); the trait decides the signature, so the impl cannot drop `async`, and a `future::ready` mock buys nothing a test measures"
+)]
 #[cfg(test)]
 mod tests {
     use core::convert::Infallible;
@@ -1679,7 +1683,7 @@ mod tests {
             use core::fmt::Write as _;
             let (mut len, mut sum, mut largest) = (0usize, 0usize, 0usize);
             while let Some(piece) = body.chunk().await? {
-                assert!(!piece.is_empty());
+                assert_ne!(piece, []);
                 len += piece.len();
                 largest = largest.max(piece.len());
                 sum += piece.iter().map(|&b| usize::from(b)).sum::<usize>();

@@ -49,6 +49,10 @@ impl<'a> SliceSource<'a> {
     }
 }
 
+#[expect(
+    clippy::unused_async_trait_impl,
+    reason = "`BodySource::next_chunk` is async in the trait and returns a slice borrowed from `self`; `future::ready` would need an inner fn and an explicit lifetime"
+)]
 impl BodySource for SliceSource<'_> {
     async fn next_chunk(&mut self) -> Result<Option<&[u8]>, Error> {
         if self.rest.is_empty() {

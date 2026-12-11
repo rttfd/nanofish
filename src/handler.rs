@@ -38,6 +38,10 @@ pub trait HttpHandler {
 #[derive(Debug)]
 pub struct SimpleHandler;
 
+#[expect(
+    clippy::unused_async_trait_impl,
+    reason = "`HttpHandler::handle_request` is async in the trait, and the response borrows the request, so the body cannot move into an inner fn behind `future::ready` without widening the lifetimes"
+)]
 impl HttpHandler for SimpleHandler {
     async fn handle_request<S: Read + Write>(
         &mut self,
@@ -74,6 +78,10 @@ impl HttpHandler for SimpleHandler {
     }
 }
 
+#[expect(
+    clippy::unused_async_trait_impl,
+    reason = "every mock here implements an async trait (embedded-io-async or this crate's own); the trait decides the signature, so the impl cannot drop `async`, and a `future::ready` mock buys nothing a test measures"
+)]
 #[cfg(test)]
 mod tests {
     use core::convert::Infallible;

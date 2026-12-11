@@ -14,6 +14,6 @@ jobs:
     uses: kakilangit/spaeti/.github/workflows/reusable-rust-ci.yml@v0.9.0
     with:
       runners: '[{"name": "ubuntu", "labels": ["ubuntu-latest"]}]'
-      toolchain: "1.91"
+      toolchain: "1.100"
       rustfmt-nightly: "nightly-2026-12-04"
       gate: '[{"name": "make ci", "run": "make ci"}]'
