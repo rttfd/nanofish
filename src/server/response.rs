@@ -725,7 +725,7 @@ mod tests {
     fn test_builder_default_ok_empty() {
         let response = ServerResponseBuilder::new().build().unwrap();
         assert_eq!(response.status_code, StatusCode::Ok);
-        assert!(response.body.is_empty());
+        assert_eq!(response.body, []);
     }
 
     #[test]
@@ -828,7 +828,7 @@ mod tests {
             .build()
             .unwrap();
         assert_eq!(response.status_code, StatusCode::NoContent);
-        assert!(response.body.is_empty());
+        assert_eq!(response.body, []);
     }
 
     #[test]

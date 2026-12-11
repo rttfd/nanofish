@@ -5,6 +5,10 @@
     clippy::expect_used,
     reason = "a benchmark with broken setup should stop loudly, like a test"
 )]
+#![expect(
+    clippy::unused_async_trait_impl,
+    reason = "`Replay` implements embedded-io-async's `Read` and `Write`, whose methods are async; the trait decides the signature"
+)]
 
 use core::convert::Infallible;
 use std::hint::black_box;

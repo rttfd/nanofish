@@ -23,7 +23,11 @@ impl<
         clippy::future_not_send,
         reason = "Embassy sockets are not `Send`; embedded executors run tasks on one thread"
     )]
-    #[expect(clippy::unused_async, reason = "same signature as the TLS variant")]
+    #[expect(
+        clippy::unused_async,
+        clippy::unused_async_trait_impl,
+        reason = "same signature as the TLS variant"
+    )]
     pub(super) async fn make_https_request<'b>(
         &self,
         _method: HttpMethod,
@@ -39,7 +43,11 @@ impl<
         clippy::future_not_send,
         reason = "Embassy sockets are not `Send`; embedded executors run tasks on one thread"
     )]
-    #[expect(clippy::unused_async, reason = "same signature as the TLS variant")]
+    #[expect(
+        clippy::unused_async,
+        clippy::unused_async_trait_impl,
+        reason = "same signature as the TLS variant"
+    )]
     pub(super) async fn https_streaming<K: BodySink>(
         &self,
         _endpoint: &HttpEndpoint<'_>,
@@ -55,7 +63,11 @@ impl<
         clippy::future_not_send,
         reason = "Embassy sockets are not `Send`; embedded executors run tasks on one thread"
     )]
-    #[expect(clippy::unused_async, reason = "same signature as the TLS variant")]
+    #[expect(
+        clippy::unused_async,
+        clippy::unused_async_trait_impl,
+        reason = "same signature as the TLS variant"
+    )]
     pub(super) async fn https_upload<'b, U: BodySource>(
         &self,
         _endpoint: &HttpEndpoint<'_>,

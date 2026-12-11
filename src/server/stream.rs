@@ -364,6 +364,10 @@ where
     result
 }
 
+#[expect(
+    clippy::unused_async_trait_impl,
+    reason = "every mock here implements an async trait (embedded-io-async or this crate's own); the trait decides the signature, so the impl cannot drop `async`, and a `future::ready` mock buys nothing a test measures"
+)]
 #[cfg(test)]
 mod tests {
     use core::convert::Infallible;

@@ -487,7 +487,7 @@ impl<'a> BodyReader<'a> {
         if self.interim == Interim::Owed {
             self.send_continue(stream).await?;
         }
-        assert!(self.interim == Interim::Settled);
+        assert_eq!(self.interim, Interim::Settled);
 
         match stream.read(&mut self.buf[self.end..]).await {
             Ok(0) => Err(self.fail(None, Cause::Request("Incomplete request"))),
@@ -510,7 +510,7 @@ impl<'a> BodyReader<'a> {
     where
         S: Write,
     {
-        assert!(self.interim == Interim::Owed);
+        assert_eq!(self.interim, Interim::Owed);
         self.interim = Interim::Sending;
         let sent = match stream.write_all(CONTINUE).await {
             Ok(()) => stream.flush().await,

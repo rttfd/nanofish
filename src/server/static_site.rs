@@ -124,6 +124,10 @@ impl<const N: usize> StaticSite<N> {
     }
 }
 
+#[expect(
+    clippy::unused_async_trait_impl,
+    reason = "`FileStore::read` is async in the trait; the body is a lookup and a copy, so `future::ready` would only move that work from the first poll to the call — revisit with the trait's next breaking release"
+)]
 impl<const N: usize> FileStore for StaticSite<N> {
     fn stat(&self, path: &str) -> Option<FileStat<'_>> {
         self.find(path).map(|file| FileStat {
@@ -430,6 +434,10 @@ where
     Ok(true)
 }
 
+#[expect(
+    clippy::unused_async_trait_impl,
+    reason = "every mock here implements an async trait (embedded-io-async or this crate's own); the trait decides the signature, so the impl cannot drop `async`, and a `future::ready` mock buys nothing a test measures"
+)]
 #[cfg(test)]
 mod tests {
     use core::convert::Infallible;
@@ -581,7 +589,7 @@ mod tests {
     fn test_unknown_path_falls_through_without_a_response() {
         let (result, output) = serve_path("GET /missing.js HTTP/1.1\r\nHost: h\r\n\r\n");
         assert!(!result.unwrap());
-        assert!(output.is_empty());
+        assert_eq!(output, "");
     }
 
     #[test]

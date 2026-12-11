@@ -1844,7 +1844,7 @@ mod tests {
     #[test]
     fn test_find_double_crlf_matches_a_plain_search() {
         let naive = |data: &[u8]| data.windows(4).position(|w| w == b"\r\n\r\n");
-        let alphabet = [b'\r', b'\n', b'a'];
+        let alphabet = *b"\r\na";
         // Every string of up to 8 bytes over CR, LF and one other byte.
         for len in 0..=8u32 {
             for mut code in 0..3usize.pow(len) {

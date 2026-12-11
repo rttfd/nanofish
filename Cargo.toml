@@ -2,7 +2,7 @@
 name = "nanofish"
 version = "0.17.1"
 edition = "2024"
-rust-version = "1.91"
+rust-version = "1.100"
 description = "🐟 A lightweight, `no_std` HTTP client and server for embedded systems with optional Embassy networking."
 documentation = "https://docs.rs/nanofish"
 repository = "https://github.com/rttfd/nanofish"
