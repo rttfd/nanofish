@@ -3,9 +3,6 @@
 tier = "production"
 default-branch = "main"
 push-default-branch = false
-[identity]
-name = "kakilangit"
-email = "dev@rttf.dev"
 [deploy]
 trigger = ["tag:v*", "command:cargo publish", "merge-head:release-please--*"]
 [release]
